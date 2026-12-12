@@ -51,6 +51,8 @@ Build on these. If new evidence contradicts one, show it to the user and let the
 
 - The `production` environment is set up on GitHub, not in this repo: one required reviewer, and only
   `main` may deploy. A run on `main` stays "waiting" until someone approves or rejects it.
+- The `production` branch named in `deploy/argocd/application.yaml` does not exist. The release that
+  would create it is a mock.
 - Tool versions in `scripts/check_config.sh`, `scripts/scan_image.sh` and the gitleaks and kind
   versions in `ci.yml` are updated by hand, because Dependabot does not read them.
 

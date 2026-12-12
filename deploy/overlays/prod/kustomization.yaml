@@ -1,4 +1,5 @@
-# An example of production. Nothing applies it: the pipeline renders it and prints the result.
+# An example of production, which Argo CD would deploy: see deploy/argocd. Nothing applies it. The
+# pipeline builds it and prints the result.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: market-data

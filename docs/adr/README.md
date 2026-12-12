@@ -6,6 +6,7 @@
 | [0002](0002-dash-instead-of-streamlit.md) | Use Dash, not Streamlit |
 | [0003](0003-real-kind-deploy-mocked-production.md) | Deploy to a real throwaway cluster in CI; mock only production |
 | [0004](0004-elexon-power-prices-instead-of-ecb-rates.md) | Use Elexon electricity prices, which have volume and support candlesticks |
+| [0005](0005-argo-cd-for-production.md) | Release to production through Argo CD (mocked) |
 
 ## Smaller choices
 
@@ -30,5 +31,5 @@ Easy to reverse, so they get a line rather than an ADR.
 
 ## Deliberately left out
 
-Helm, Argo CD and Terraform. They suit a real, long-lived environment, which this project does
-not have. The README lists them as next steps.
+Helm and Terraform. They suit a real, long-lived environment, which this project does not have. The
+README lists them as next steps.

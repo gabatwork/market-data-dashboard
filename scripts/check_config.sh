@@ -27,3 +27,10 @@ for overlay in local ci prod; do
   kubectl kustomize "deploy/overlays/$overlay" |
     run "$kubeconform" -strict -summary -kubernetes-version 1.37.0
 done
+
+echo "Argo CD application:"
+# Argo CD's types are not part of Kubernetes, so their schema comes from a public catalogue.
+catalogue=https://raw.githubusercontent.com/datreeio/CRDs-catalog/d2e317b7e8745be8edec578f8fab731be1a4a345
+run "$kubeconform" -strict -summary \
+  -schema-location "$catalogue/{{.Group}}/{{.ResourceKind}}_{{.ResourceAPIVersion}}.json" \
+  deploy/argocd/application.yaml
