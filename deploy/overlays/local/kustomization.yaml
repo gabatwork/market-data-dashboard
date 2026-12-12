@@ -1,0 +1,35 @@
+# A kind cluster on this machine, reached at http://127.0.0.1:8070.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: market-data-dashboard
+    newTag: dev # Built locally and loaded into the cluster, never pulled.
+patches:
+  - target:
+      kind: Deployment
+      name: dashboard
+    patch: |
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Never
+  - target:
+      kind: Service
+      name: dashboard
+    patch: |
+      - op: add
+        path: /spec/type
+        value: NodePort
+      - op: add
+        path: /spec/ports/0/nodePort
+        value: 30080 # kind.yaml maps this to port 8070.
+  # kind's network plugin wrongly counts the app's replies as outgoing connections, so blocking those
+  # makes the app unreachable. Seen with kindnetd v20260820. Incoming traffic is still limited.
+  - target:
+      kind: NetworkPolicy
+      name: dashboard
+    patch: |
+      - op: replace
+        path: /spec/policyTypes
+        value: [Ingress]

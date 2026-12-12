@@ -1,0 +1,65 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: dashboard
+spec:
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      # Keep every old pod until its replacement is ready.
+      maxUnavailable: 0
+      maxSurge: 1
+  template:
+    spec:
+      # The app never talks to Kubernetes.
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: dashboard
+          image: market-data-dashboard
+          ports:
+            - name: http
+              containerPort: 8050
+          # Connections are refused until the prices have loaded, so allow up to 60 seconds.
+          startupProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 2
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 20
+            timeoutSeconds: 5
+          lifecycle:
+            # Keep serving while the Service stops sending visitors here.
+            preStop:
+              sleep:
+                seconds: 5
+          resources:
+            # Measured: 255 MB after browsing, 338 MB at peak load. There is no CPU limit because
+            # it would slow the app down even when the node has CPU to spare.
+            requests:
+              cpu: 100m
+              memory: 320Mi
+            limits:
+              memory: 512Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: [ALL]

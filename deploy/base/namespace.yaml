@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: market-data
+  labels:
+    # The cluster rejects any pod here that asks for more access than it should have.
+    pod-security.kubernetes.io/enforce: restricted

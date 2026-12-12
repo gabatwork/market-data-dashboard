@@ -1,0 +1,9 @@
+# The throwaway cluster in GitHub Actions: the local setup, with the two pods that a rolling update
+# and load balancing need to be tested properly.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../local
+replicas:
+  - name: dashboard
+    count: 2

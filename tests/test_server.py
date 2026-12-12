@@ -79,11 +79,20 @@ def test_page_is_served_without_debug_tools(server: tuple[str, subprocess.Popen[
     assert "hot_reload" not in page
 
 
-def test_server_stops_cleanly_when_asked(server: tuple[str, subprocess.Popen[str]]) -> None:
+def test_server_stops_cleanly_and_logs_visitors_but_not_health_checks(
+    server: tuple[str, subprocess.Popen[str]],
+) -> None:
     """Kubernetes sends SIGTERM before replacing a pod. Runs last: it stops the shared server."""
-    _, process = server
+    url, process = server
+    get(f"{url}/healthz")
+    get(f"{url}/?visitor")
     process.send_signal(signal.SIGTERM)
-    assert process.wait(timeout=10) == 0
+    log, _ = process.communicate(timeout=10)
+
+    assert process.returncode == 0
+    assert "GET /?visitor" in log
+    assert "/healthz" not in log
+    assert "/readyz" not in log
 
 
 def test_bad_data_stops_startup_with_a_clear_message(tmp_path: Path) -> None:
