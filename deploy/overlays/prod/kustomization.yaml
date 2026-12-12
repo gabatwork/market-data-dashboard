@@ -1,0 +1,29 @@
+# An example of production. Nothing applies it: the pipeline renders it and prints the result.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: market-data
+resources:
+  - ../../base
+  - ingress.yaml
+  - pod-disruption-budget.yaml
+images:
+  - name: market-data-dashboard
+    newName: ghcr.io/gabatwork/market-data-dashboard
+    newTag: set-by-pipeline # The pipeline replaces this with the exact image digest.
+replicas:
+  - name: dashboard
+    count: 3
+patches:
+  - target:
+      kind: Deployment
+      name: dashboard
+    patch: |
+      - op: add
+        path: /spec/template/spec/topologySpreadConstraints
+        value:
+          - maxSkew: 1
+            topologyKey: kubernetes.io/hostname
+            whenUnsatisfiable: ScheduleAnyway
+            labelSelector:
+              matchLabels:
+                app.kubernetes.io/name: market-data-dashboard
