@@ -6,6 +6,7 @@ for Kubernetes and shipped through GitHub Actions.
 ## Commands
 
 - Set up: `uv sync`
+- Run: `uv run python -m market_data_dashboard`, then open <http://127.0.0.1:8050>
 - Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
 
 ## This repo is public

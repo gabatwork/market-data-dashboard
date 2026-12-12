@@ -52,3 +52,17 @@ loader and tests.
   question led to a better one, and removed the need for a synthetic surface.
 - Checking the data showed that a price of 0 with a volume of 0 means nobody traded. Reading it as a
   real price would have put false £0 lows on the candlesticks.
+
+## 5. Building the price page
+
+> Build the price page and commit it locally. Are we going to make use of object-oriented Python in
+> this project?
+
+**Result:** the page with candlesticks, a half-hourly line, volume and summary figures. The code uses
+functions and small frozen dataclasses; the reason is in the [decision list](adr/README.md).
+
+**Corrected:** opening the page in a browser found faults that the first passing tests had missed.
+
+- The tooltip left out volume.
+- Choosing a single day broke the candlestick chart. The AI's first fix caused browser errors and its
+  second made the candle invisible. Only the screenshot showed that. A test now covers the cause.

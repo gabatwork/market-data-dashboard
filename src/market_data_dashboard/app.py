@@ -1,0 +1,185 @@
+"""The Dash page."""
+
+from datetime import date, timedelta
+from typing import Literal
+
+import pandas as pd
+import plotly.graph_objects as go
+from dash import Dash, Input, Output, dcc, html
+
+from market_data_dashboard.analysis import PricePoint, daily_candles, select_days, summarise
+from market_data_dashboard.charts import candlestick_figure, half_hourly_figure
+
+type View = Literal["daily", "half-hourly"]
+
+DEFAULT_DAYS = 90
+LICENCE_URL = (
+    "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/"
+    "copyright-licence-bmrs-data/"
+)
+
+
+def create_app(prices: pd.DataFrame) -> Dash:
+    """Build the app around prices that are already loaded. They are only ever read."""
+    app = Dash(__name__, title="GB electricity prices")
+    first: date = prices["settlement_date"].min().date()
+    last: date = prices["settlement_date"].max().date()
+    app.layout = _layout(first, last)
+
+    @app.callback(
+        Output("summary", "children"),
+        Output("chart", "figure"),
+        Output("chart-note", "children"),
+        Input("dates", "start_date"),
+        Input("dates", "end_date"),
+        Input("view", "value"),
+    )
+    def update(
+        start: str, end: str, view: View
+    ) -> tuple[list[html.Div], go.Figure, list[html.Span]]:
+        # The picker can send a date with or without a time.
+        return render(prices, date.fromisoformat(start[:10]), date.fromisoformat(end[:10]), view)
+
+    return app
+
+
+def render(
+    prices: pd.DataFrame, start: date, end: date, view: View
+) -> tuple[list[html.Div], go.Figure, list[html.Span]]:
+    """Return the summary tiles, chart and chart note for the chosen days."""
+    selected = select_days(prices, start, end)
+    if view == "half-hourly":
+        return _tiles(selected), half_hourly_figure(selected), _half_hourly_note()
+    return _tiles(selected), candlestick_figure(daily_candles(selected)), _daily_note()
+
+
+def _layout(first: date, last: date) -> html.Main:
+    return html.Main(
+        [
+            html.H1("GB electricity prices"),
+            html.P(
+                "Short-term wholesale price and traded volume in Great Britain, for each half-hour "
+                f"from {_day(first)} to {_day(last)}.",
+                className="intro",
+            ),
+            html.Div(
+                [
+                    html.Div(
+                        [
+                            html.Label("Dates", htmlFor="dates"),
+                            dcc.DatePickerRange(
+                                id="dates",
+                                start_date=max(
+                                    first, last - timedelta(days=DEFAULT_DAYS - 1)
+                                ).isoformat(),
+                                end_date=last.isoformat(),
+                                min_date_allowed=first.isoformat(),
+                                max_date_allowed=last.isoformat(),
+                                minimum_nights=0,
+                                updatemode="bothdates",
+                                display_format="D MMM YYYY",
+                                first_day_of_week=1,
+                                clearable=False,
+                            ),
+                        ]
+                    ),
+                    html.Div(
+                        [
+                            html.Label("Chart", htmlFor="view"),
+                            dcc.RadioItems(
+                                id="view",
+                                options=[
+                                    {"label": "Daily candlesticks", "value": "daily"},
+                                    {"label": "Half-hourly line", "value": "half-hourly"},
+                                ],
+                                value="daily",
+                                inline=True,
+                            ),
+                        ]
+                    ),
+                ],
+                className="filters",
+            ),
+            html.Div(id="summary", className="tiles"),
+            html.Section(
+                [
+                    dcc.Graph(id="chart", config={"displaylogo": False}),
+                    html.P(id="chart-note", className="note"),
+                ],
+                className="card",
+            ),
+            html.Footer(
+                [
+                    html.A(
+                        "Contains BMRS data © Elexon Limited copyright and database right 2026",
+                        href=LICENCE_URL,
+                    ),
+                    ". Averages, totals and candlesticks are our own calculations.",
+                ]
+            ),
+        ]
+    )
+
+
+def _tiles(selected: pd.DataFrame) -> list[html.Div]:
+    summary = summarise(selected)
+    if summary is None:
+        return [_tile("Prices", "No trades", "in the chosen dates")]
+    return [
+        _tile("Average price", _price(summary.average_price), "per MWh, weighted by volume"),
+        _tile("Highest price", _price(summary.highest.price), _when(summary.highest)),
+        _tile("Lowest price", _price(summary.lowest.price), _when(summary.lowest)),
+        _tile("Volume traded", _energy(summary.total_volume), "in total"),
+        _tile("Below £0", f"{summary.negative_half_hours:,}", "half-hours with a negative price"),
+    ]
+
+
+def _tile(label: str, value: str, detail: str) -> html.Div:
+    return html.Div(
+        [
+            html.Div(label, className="tile-label"),
+            html.Div(value, className="tile-value"),
+            html.Div(detail, className="tile-detail"),
+        ],
+        className="tile",
+    )
+
+
+def _daily_note() -> list[html.Span]:
+    return [
+        html.Span("Closed higher than it opened", className="key up"),
+        html.Span("Closed lower", className="key down"),
+        html.Span(
+            "Each candle shows one day's first, highest, lowest and last half-hourly price. These "
+            "are average prices for each half-hour, not individual trades, so the candle mostly "
+            "shows how much prices swung within the day."
+        ),
+    ]
+
+
+def _half_hourly_note() -> list[html.Span]:
+    return [
+        html.Span(
+            "Prices fall below £0 when supply exceeds demand. Gaps are half-hours when nothing "
+            "was traded. Trading days follow London time, so in summer they start at 23:00 UTC."
+        )
+    ]
+
+
+def _price(value: float) -> str:
+    return f"{'-' if value < 0 else ''}£{abs(value):,.2f}"
+
+
+def _energy(megawatt_hours: float) -> str:
+    if megawatt_hours >= 1e6:
+        return f"{megawatt_hours / 1e6:,.2f} TWh"
+    return f"{megawatt_hours / 1e3:,.1f} GWh"
+
+
+def _when(point: PricePoint) -> str:
+    london = point.start_time.tz_convert("Europe/London")
+    return f"{_day(london.date())}, {london:%H:%M} London"
+
+
+def _day(value: date) -> str:
+    return f"{value.day} {value:%b %Y}"
