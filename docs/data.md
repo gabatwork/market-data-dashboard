@@ -26,6 +26,9 @@ electricity in Great Britain. Each row is one half-hour, called a **settlement p
   real too.
 - **Days do not always have 48 periods.** Clock changes give 46 (29 March 2026) and 50
   (25 October 2026).
+- **Line up times of day by London time, not `settlementPeriod`.** Period 10 is 04:30 on most days,
+  but 05:30 or 03:30 on clock-change days. The surface leaves the skipped hour empty and averages the
+  repeated one.
 - **Group days by `settlementDate`.** During British Summer Time, grouping by the UTC date puts two
   half-hours in the wrong day.
 - **Only one provider is included.** Elexon lists two, but `N2EXMIDP` returned only zeros when

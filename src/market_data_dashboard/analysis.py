@@ -45,6 +45,19 @@ def daily_candles(prices: pd.DataFrame) -> pd.DataFrame:
     )
 
 
+def price_grid(prices: pd.DataFrame) -> pd.DataFrame:
+    """Return prices with one row per settlement day and one column per London time of day.
+
+    Columns are hours from 0 to 23.5, so the same time lines up across clock changes. When clocks
+    go forward, 01:00 and 01:30 do not exist and are missing. When clocks go back they happen
+    twice, and the two prices are averaged. Half-hours without trades are missing.
+    """
+    london = prices["start_time"].dt.tz_convert("Europe/London")
+    hour = (london.dt.hour + london.dt.minute / 60).rename("hour")
+    grid = prices.groupby(["settlement_date", hour])["price"].mean().unstack("hour")
+    return grid.reindex(columns=[half_hour / 2 for half_hour in range(48)])
+
+
 def summarise(prices: pd.DataFrame) -> Summary | None:
     """Return the headline figures, or None if nothing traded."""
     traded = prices[prices["price"].notna() & (prices["volume"] > 0)]

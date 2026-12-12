@@ -57,6 +57,9 @@
   // Zoom out only works when there is something to zoom out to.
   function updateZoomOut(chart) {
     const current = axes(chart);
+    if (!current.xaxis?.range || !current.yaxis?.range) {
+      return; // The 3D surface has its own controls.
+    }
     if (current.xaxis.autorange && current.yaxis.autorange) {
       full.set(chart, { xaxis: limits(current.xaxis), yaxis: limits(current.yaxis) });
     }
@@ -145,7 +148,7 @@
   const watched = new WeakSet();
   new MutationObserver(() => {
     const chart = document.querySelector("#chart .js-plotly-plot");
-    if (chart?.on && chart._fullLayout?.xaxis && !watched.has(chart)) {
+    if (chart?.on && chart._fullLayout && !watched.has(chart)) {
       watched.add(chart);
       chart.on("plotly_afterplot", () => updateZoomOut(chart));
       updateZoomOut(chart);

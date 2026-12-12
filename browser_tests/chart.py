@@ -64,6 +64,21 @@ class Chart:
         self.page.mouse.dblclick(x, top + height / 2)
         self.settle()
 
+    def hover_centre(self) -> None:
+        self.page.mouse.move(*self._centre())
+        self.settle()
+
+    def drag_centre(self, right: float, down: float) -> None:
+        x, y = self._centre()
+        self._drag((x, y), (x + right, y + down))
+
+    def camera(self) -> list[float]:
+        """Where the 3D view is seen from, rounded to ignore floating-point noise."""
+        position: list[float] = self.layout(
+            "['x', 'y', 'z'].map(axis => Number(layout.scene.camera.eye[axis].toFixed(3)))"
+        )
+        return position
+
     def days(self) -> Range:
         return self._range("xaxis")
 
@@ -88,6 +103,11 @@ class Chart:
     def _range(self, axis: str) -> Range:
         low, high = self.layout(f"layout.{axis}.range.map(value => layout.{axis}.r2l(value))")
         return low, high
+
+    def _centre(self) -> tuple[float, float]:
+        box = self.page.locator("#chart").bounding_box()
+        assert box is not None
+        return box["x"] + box["width"] / 2, box["y"] + box["height"] / 2
 
     def _price_panel(self) -> Any:
         return self.page.locator("#chart .xy > .nsewdrag").bounding_box()

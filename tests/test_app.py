@@ -62,6 +62,22 @@ def test_half_hourly_view_has_one_point_per_half_hour(prices: pd.DataFrame) -> N
     assert [len(trace.x) for trace in figure.data] == [7 * 48, 7 * 48]
 
 
+def test_surface_has_every_day_and_time(prices: pd.DataFrame) -> None:
+    _, figure, _ = render(prices, START, END, "surface")
+
+    surface = figure.data[0]
+    assert surface.type == "surface"
+    assert (len(surface.x), len(surface.y)) == (7, 48)
+    assert pd.DataFrame(surface.z).shape == (48, 7)
+
+
+def test_surface_asks_for_more_than_one_day(prices: pd.DataFrame) -> None:
+    _, figure, _ = render(prices, START, START, "surface")
+
+    assert len(figure.data) == 0
+    assert "at least two days" in figure.layout.annotations[0].text
+
+
 def test_callback_redraws_for_the_chosen_dates(app: Dash) -> None:
     response = app.server.test_client().post(
         "/_dash-update-component",

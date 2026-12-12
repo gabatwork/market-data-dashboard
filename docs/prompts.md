@@ -118,4 +118,13 @@ on the price labels. A browser test caught it.
 > Yes, add the browser tests, then build the surface tab. I'm also still not seeing the prompts in
 > the file, are they in the main branch?
 
-**Result:** _in progress_
+**Result:** a browser test suite that runs the real app, and a 3D surface of real prices by day and
+London time of day. The prompts were on `main`, but only locally, because nothing had been pushed.
+
+**Corrected:**
+
+- Breaking the code on purpose showed that one new browser test could not fail for the fault it was
+  meant to catch. It was rewritten.
+- The AI kept the wrong "reset camera" button, which jumped to a generic viewpoint. A browser test
+  caught it.
+- The surface tooltip left out the time of day, which only a screenshot showed.
