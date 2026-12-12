@@ -17,3 +17,16 @@ if ! command -v gitleaks >/dev/null; then
   exit 1
 fi
 gitleaks git --staged --redact --no-banner --log-level warn
+
+# Personal details that are not secrets: home folders, and any email address but the safe ones.
+added=$(git diff --cached --unified=0 -- . ':!.githooks' ':!uv.lock' | grep '^+' || true)
+personal=$(
+  printf '%s\n' "$added" |
+    grep -oE '/(Users|home)/[A-Za-z0-9._-]+|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' |
+    grep -vE '@(users\.noreply\.github\.com|anthropic\.com|example\.com)$' | sort -u || true
+)
+if [ -n "$personal" ]; then
+  echo "Commit stopped: this would publish personal details:" >&2
+  echo "$personal" >&2
+  exit 1
+fi

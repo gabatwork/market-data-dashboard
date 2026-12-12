@@ -181,3 +181,18 @@ image published only from `main`. SonarQube and Slack are labelled mocks. Each c
 the vulnerability scan was shown to fail on a planted fault.
 
 **Corrected:** ShellCheck found weaknesses in the AI's own deploy scripts.
+
+## 15. Sharing the task list safely
+
+> I noticed we've gitignored everything to do with beads. I would like to have them in the repo so
+> someone else could pick up where I left off. Is there a safe way to include them? What sort of
+> sensitive data are we trying to keep out, and can we do it without including such data?
+
+**Response:** yes. The risk is in the database, which keeps old versions of edited text and can hold
+sync credentials and private agent notes. The task list itself is safe once reviewed, so only a text
+export is published. A fresh clone can load it and continue.
+
+**Result:** the export, a script that writes it, and a commit check for personal details.
+
+**Corrected:** the AI had planned to leave the task list until the end, and had named every task ID
+after a private folder. The IDs and two descriptions were changed before publishing.
