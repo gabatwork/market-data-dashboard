@@ -1,35 +1,42 @@
-# The exchange rate data
+# The electricity price data
 
-**Source: ECB statistics.** Why this source, and its reuse terms:
-[ADR 0001](adr/0001-ecb-rates-instead-of-yahoo-vod.md).
-
-- Page: <https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html>
-- Download: <https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.zip>, which contains
-  `eurofxref-hist.csv`
+**Contains BMRS data © Elexon Limited copyright and database right 2026**, used under the
+[BMRS open data licence](https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/copyright-licence-bmrs-data/).
+Show this statement and link on the page and in the README. Why this source:
+[ADR 0004](adr/0004-elexon-power-prices-instead-of-ecb-rates.md).
 
 ## Meaning
 
-Each value is how much of that currency **one euro** buys. `USD = 1.082` means €1 = $1.082, so a
-rising line means a stronger euro and a weaker dollar.
+`data/gb_power_prices.csv` holds Elexon's Market Index Data: the short-term wholesale price of
+electricity in Great Britain. Each row is one half-hour, called a **settlement period**.
 
-The ECB publishes these rates "for information purposes only" and strongly discourages using them
-for transactions. The page should say so.
+| Column | Meaning |
+|---|---|
+| `startTime` | Start of the half-hour, in UTC |
+| `settlementDate` | Trading day, in **London time** |
+| `settlementPeriod` | Position of the half-hour in that day, from 1 |
+| `price` | Price in £/MWh |
+| `volume` | Energy traded, in MWh |
 
-## File format
+## Things that catch people out
 
-Observed in the file downloaded on 12 December 2026:
+- **Price 0 with volume 0 means nobody traded.** It is not a price of £0. The loader makes the price
+  missing; leave it missing, because a filled value would be invented. There are 12 of these.
+- **Negative prices are real.** They happen when supply exceeds demand. A zero price with volume is
+  real too.
+- **Days do not always have 48 periods.** Clock changes give 46 (29 March 2026) and 50
+  (25 October 2026).
+- **Group days by `settlementDate`.** During British Summer Time, grouping by the UTC date puts two
+  half-hours in the wrong day.
+- **Only one provider is included.** Elexon lists two, but `N2EXMIDP` returned only zeros when
+  sampled, so the download uses `APXMIDP`.
 
-- Wide layout: a `Date` column (`YYYY-MM-DD`), then one column per currency.
-- **Newest row first**, from 2026-12-11 back to 1999-01-04, with 7,156 data rows.
-- **Every line ends with a comma**, which creates an empty, unnamed last column. It is not a
-  currency.
-- **Missing values are the text `N/A`.** USD, GBP, JPY and CHF have none.
-- Gaps have meaning. Some currencies joined the euro and stop (EEK, LTL, HRK), some start later
-  (CNY, INR), and RUB stops when the ECB suspended it in March 2022. Leave these as gaps: filling
-  them would invent prices.
+## Refreshing
 
-## Rules
+```
+uv run python scripts/fetch_prices.py --start 2025-12-01 --end 2026-11-30
+```
 
-- Commit the file byte for byte as downloaded. Sort and clean it in memory.
-- Label calculated figures, such as percentage change, as our own calculation.
-- Refresh by replacing the whole file with a new download, then update the observations above.
+The committed file covers those dates: 17,520 rows. The script writes nothing if any day is
+incomplete. After changing the range, update `test_committed_data_is_complete` and the figures on
+this page. The app itself only reads the CSV, from `DATA_PATH` if that is set.

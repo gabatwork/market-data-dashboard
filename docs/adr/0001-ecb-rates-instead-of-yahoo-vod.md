@@ -1,3 +1,7 @@
+---
+status: superseded by ADR-0004
+---
+
 # Use ECB exchange rates, not Vodafone prices from Yahoo
 
 The app needs a real daily price series, committed as a CSV to a public repository. Vodafone

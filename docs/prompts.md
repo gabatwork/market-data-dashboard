@@ -1,8 +1,8 @@
 # AI usage and key prompts
 
-Built with Claude Code on a paid Claude subscription, using Claude Opus 5.5. Prompts are lightly edited for
-length and privacy. The last part of each entry records where the AI was wrong, or where checking
-changed the plan.
+Built with Claude Code on a paid Claude subscription, using Claude Opus 5.5. Prompts are lightly
+edited for length and privacy. The last part of each entry records where the AI was wrong, or where
+checking changed the plan.
 
 ## 1. Planning
 
@@ -35,3 +35,17 @@ between the app and CI.
 
 **Result:** the decision records, data notes, public-repo rules, `AGENTS.md` and the Python project
 skeleton.
+
+## 4. Questioning the data source
+
+> Is there no other dataset that we can use which would enable us to add candlesticks and volume?
+
+**Result:** a switch from ECB exchange rates to Elexon electricity prices, then the download script,
+loader and tests.
+
+**Corrected:**
+
+- The AI had settled on ECB data without looking for an openly licensed source with volume. The
+  question led to a better one, and removed the need for a synthetic surface.
+- Checking the data showed that a price of 0 with a volume of 0 means nobody traded. Reading it as a
+  real price would have put false £0 lows on the candlesticks.

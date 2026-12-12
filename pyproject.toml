@@ -1,7 +1,7 @@
 [project]
 name = "market-data-dashboard"
 version = "0.1.0"
-description = "Dash dashboard for ECB euro foreign exchange reference rates"
+description = "Dash dashboard for half-hourly British electricity prices and volumes"
 requires-python = ">=3.14"
 dependencies = [
     "dash>=4.5.2",
@@ -33,7 +33,7 @@ select = ["E", "F", "I", "B", "UP", "S", "SIM", "RUF"]
 
 [tool.mypy]
 strict = true
-files = ["src", "tests"]
+files = ["src", "tests", "scripts"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

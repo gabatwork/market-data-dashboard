@@ -1,7 +1,7 @@
 # Market data dashboard
 
-A Dash app that charts European Central Bank (ECB) exchange rates from a CSV, packaged for
-Kubernetes and shipped through GitHub Actions.
+A Dash app that charts half-hourly British electricity prices and volumes from a CSV, packaged
+for Kubernetes and shipped through GitHub Actions.
 
 ## Commands
 
@@ -22,7 +22,7 @@ Build on these. If new evidence contradicts one, show it to the user and let the
   approach or image publishing, or before adding a tool. Its README also lists smaller choices
   and what was deliberately left out.
 - [docs/data.md](docs/data.md): read before touching the CSV, the loader, or any figure
-  calculated from the rates.
+  calculated from the prices.
 
 ## Working habits
 

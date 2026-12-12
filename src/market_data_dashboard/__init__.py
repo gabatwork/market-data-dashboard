@@ -1,1 +1,1 @@
-"""Dashboard for ECB euro foreign exchange reference rates."""
+"""Dashboard for half-hourly British electricity prices and volumes."""
