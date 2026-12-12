@@ -171,3 +171,13 @@ deliberately broken release failed with its cause in the log, while the old vers
 
 **Result:** every file and the whole git history scanned, with no secrets or personal details found.
 Every later commit is now checked for both.
+
+## 14. CI pipeline
+
+> Yes, build the CI workflows and open the pull request.
+
+**Result:** quality checks, browser tests, configuration checks, secret and vulnerability scans, and an
+image published only from `main`. SonarQube and Slack are labelled mocks. Each configuration check and
+the vulnerability scan was shown to fail on a planted fault.
+
+**Corrected:** ShellCheck found weaknesses in the AI's own deploy scripts.

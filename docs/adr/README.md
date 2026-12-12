@@ -24,6 +24,8 @@ Easy to reverse, so they get a line rather than an ADR.
 | NodePort to reach kind | Traffic goes through the Service, as in production. `kubectl port-forward` would skip it, and a broken Service would pass the smoke test |
 | No CPU limit | It would slow the app down even when the node has CPU to spare. Memory is limited |
 | No ConfigMap | The app has no settings that differ between environments |
+| Scanners run from official images, not third-party actions | Less outside code runs in the pipeline, and the same scripts work locally. Trivy's action was compromised in March 2026 |
+| Scan fails only on high or critical vulnerabilities with a fix | Failing on ones nobody can fix yet would block every change. They are still listed in the log |
 | Local kind before CI | Keeps manifest faults separate from pipeline faults |
 
 ## Deliberately left out
