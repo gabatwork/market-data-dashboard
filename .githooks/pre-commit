@@ -1,0 +1,19 @@
+#!/bin/sh
+# Stop a commit that contains a secret or would publish a personal email address.
+# Turn on once per clone: git config core.hooksPath .githooks
+set -eu
+
+case "$(git var GIT_AUTHOR_IDENT) $(git var GIT_COMMITTER_IDENT)" in
+  *@users.noreply.github.com*@users.noreply.github.com*) ;;
+  *)
+    echo "Commit stopped: use your GitHub no-reply address, because this repo is public." >&2
+    echo "See docs/public-repo-rules.md." >&2
+    exit 1
+    ;;
+esac
+
+if ! command -v gitleaks >/dev/null; then
+  echo "Commit stopped: gitleaks is not installed (brew install gitleaks)." >&2
+  exit 1
+fi
+gitleaks git --staged --redact --no-banner --log-level warn

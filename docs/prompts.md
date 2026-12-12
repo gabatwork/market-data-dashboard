@@ -161,3 +161,10 @@ deliberately broken release failed with its cause in the log, while the old vers
   at a time traced it to how kind's network plugin handles the rule against outgoing connections.
 - The first smoke test to pass was answered by the old pod, so it could have approved a broken
   release. The script now waits until old pods are gone.
+
+## 13. Safety review before publishing
+
+> Yes, install gitleaks and run the safety review.
+
+**Result:** every file and the whole git history scanned, with no secrets or personal details found.
+Every later commit is now checked for both.
