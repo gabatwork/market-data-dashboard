@@ -3,6 +3,7 @@ name = "market-data-dashboard"
 version = "0.1.0"
 description = "Dash dashboard for half-hourly British electricity prices and volumes"
 requires-python = ">=3.14"
+license = "MIT"
 dependencies = [
     "dash>=4.5.2",
     "gunicorn>=27.0.1",

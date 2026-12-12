@@ -203,3 +203,10 @@ After publishing, a mocked production deploy waits for approval and prints the e
 
 **Corrected:** the AI's first pipeline let only one run on `main` proceed at a time, so one run waiting
 for approval would have held up every later one.
+
+## 17. README and licence
+
+> Yes, write the README, add the MIT licence and open the PR.
+
+**Result:** the README, with every quick start route run from a fresh clone, and the licence, which
+covers the code but not the price data.
