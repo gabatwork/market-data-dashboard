@@ -16,8 +16,8 @@ DAY_FORMAT = "%a %d %b %Y"
 
 def candlestick_figure(candles: pd.DataFrame) -> go.Figure:
     """Daily candlesticks above daily volume."""
-    # On a date axis, Plotly sizes candles by the gap between days, so a lone day would be
-    # invisible. It gets a plain labelled axis instead.
+    # On a date axis, Plotly sizes candles by the gap between days. A lone day has no gap, so it
+    # would be a millisecond wide, on an axis to match. It gets a plain labelled axis instead.
     lone_day = len(candles) == 1
     days = pd.DatetimeIndex(candles.index)
     x = days.strftime(DAY_FORMAT) if lone_day else days

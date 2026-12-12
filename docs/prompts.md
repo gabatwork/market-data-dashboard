@@ -1,8 +1,8 @@
 # AI usage and key prompts
 
-Built with Claude Code on a paid Claude subscription, using Claude Opus 5.5. Prompts are lightly
-edited for length and privacy. The last part of each entry records where the AI was wrong, or where
-checking changed the plan.
+Built with Claude Code on a paid Claude subscription, using Claude Opus 5.5. Prompts are
+edited for length, clarity and privacy. The last part of each entry records where the AI was wrong,
+or where checking changed the plan.
 
 ## 1. Planning
 
@@ -55,11 +55,17 @@ loader and tests.
 
 ## 5. Building the price page
 
-> Build the price page and commit it locally. Are we going to make use of object-oriented Python in
-> this project?
+> Build the price page and commit it locally. From an architectural planning perspective, does an
+> object-oriented design make sense for this project, or would it add structure we don't need?
 
-**Result:** the page with candlesticks, a half-hourly line, volume and summary figures. The code uses
-functions and small frozen dataclasses; the reason is in the [decision list](adr/README.md).
+**Response:** only lightly. Classes earn their place when state changes over time or when several
+versions of something must be interchangeable. This app loads one file, calculates and draws, and
+nothing changes after startup, so a class such as `PriceService` would only wrap functions and make
+them harder to test. Functions do the work, and small frozen dataclasses (`Summary`, `PricePoint`)
+hold the results. A second data source would change the answer: a shared interface with one class per
+source would then make sense. The decision is recorded in the [decision list](adr/README.md).
+
+**Result:** the page with candlesticks, a half-hourly line, volume and summary figures.
 
 **Corrected:** opening the page in a browser found faults that the first passing tests had missed.
 
@@ -106,3 +112,10 @@ Double-clicking resets it. Prompts are now logged when they arrive, not when the
 
 **Corrected:** the first version only responded in a 20-pixel strip beside the chart and ignored drags
 on the price labels. A browser test caught it.
+
+## 9. Browser tests and the price surface
+
+> Yes, add the browser tests, then build the surface tab. I'm also still not seeing the prompts in
+> the file, are they in the main branch?
+
+**Result:** _in progress_
