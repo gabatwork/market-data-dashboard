@@ -7,15 +7,24 @@ import pandas as pd
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
 
-from market_data_dashboard.analysis import PricePoint, daily_candles, select_days, summarise
-from market_data_dashboard.charts import candlestick_figure, half_hourly_figure
+from market_data_dashboard.analysis import (
+    PricePoint,
+    daily_candles,
+    price_grid,
+    select_days,
+    summarise,
+)
+from market_data_dashboard.charts import candlestick_figure, half_hourly_figure, surface_figure
 
-type View = Literal["daily", "half-hourly"]
+type View = Literal["daily", "half-hourly", "surface"]
 
 DEFAULT_DAYS = 90
 LICENCE_URL = (
     "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/"
     "copyright-licence-bmrs-data/"
+)
+PRICE_AXIS_HINT = (
+    "Drag the price axis up to stretch prices or down to shrink them, and double-click it to reset."
 )
 TOOLBAR: dcc.Graph.Config = {
     "displayModeBar": True,
@@ -60,6 +69,8 @@ def render(
     selected = select_days(prices, start, end)
     if view == "half-hourly":
         return _tiles(selected), half_hourly_figure(selected), _half_hourly_note()
+    if view == "surface":
+        return _tiles(selected), surface_figure(price_grid(selected)), _surface_note()
     return _tiles(selected), candlestick_figure(daily_candles(selected)), _daily_note()
 
 
@@ -101,6 +112,7 @@ def _layout(first: date, last: date) -> html.Main:
                                 options=[
                                     {"label": "Daily candlesticks", "value": "daily"},
                                     {"label": "Half-hourly line", "value": "half-hourly"},
+                                    {"label": "Price surface", "value": "surface"},
                                 ],
                                 value="daily",
                                 inline=True,
@@ -115,11 +127,6 @@ def _layout(first: date, last: date) -> html.Main:
                 [
                     dcc.Graph(id="chart", config=TOOLBAR),
                     html.P(id="chart-note", className="note"),
-                    html.P(
-                        "Drag the price axis up to stretch prices or down to shrink them. "
-                        "Double-click it to reset.",
-                        className="note",
-                    ),
                 ],
                 className="card",
             ),
@@ -167,7 +174,7 @@ def _daily_note() -> list[html.Span]:
         html.Span(
             "Each candle shows one day's first, highest, lowest and last half-hourly price. These "
             "are average prices for each half-hour, not individual trades, so the candle mostly "
-            "shows how much prices swung within the day."
+            "shows how much prices swung within the day. " + PRICE_AXIS_HINT
         ),
     ]
 
@@ -176,7 +183,19 @@ def _half_hourly_note() -> list[html.Span]:
     return [
         html.Span(
             "Prices fall below £0 when supply exceeds demand. Gaps are half-hours when nothing "
-            "was traded. Trading days follow London time, so in summer they start at 23:00 UTC."
+            "was traded. Trading days follow London time, so in summer they start at 23:00 UTC. "
+            + PRICE_AXIS_HINT
+        )
+    ]
+
+
+def _surface_note() -> list[html.Span]:
+    return [
+        html.Span(
+            "Each point is one half-hour's price, so ridges show the times of day that are "
+            "regularly expensive. Holes are half-hours when nothing was traded, or the hour "
+            "skipped when clocks go forward. The hour repeated when clocks go back is averaged. "
+            "Drag to rotate and scroll to zoom."
         )
     ]
 

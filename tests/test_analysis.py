@@ -4,7 +4,7 @@ from datetime import date
 import pandas as pd
 import pytest
 
-from market_data_dashboard.analysis import daily_candles, select_days, summarise
+from market_data_dashboard.analysis import daily_candles, price_grid, select_days, summarise
 
 NO_TRADE = float("nan")
 
@@ -56,6 +56,48 @@ def test_summer_and_clock_change_days_make_one_candle(
     assert candles.index.tolist() == [pd.Timestamp(settlement_date)]
     assert candles.iloc[0]["close"] == half_hours - 1
     assert candles.iloc[0]["volume"] == half_hours
+
+
+HOURS = [half_hour / 2 for half_hour in range(48)]
+
+
+def test_price_grid_has_a_row_per_day_and_a_column_per_time_of_day() -> None:
+    days = ["2026-06-01", "2026-06-02"]
+    prices = pd.concat([day(name, [(float(n), 1) for n in range(48)]) for name in days])
+    grid = price_grid(prices)
+
+    assert grid.index.tolist() == [pd.Timestamp(name) for name in days]
+    assert [float(hour) for hour in grid.columns] == HOURS
+    assert grid.iloc[1][17.5] == 35
+
+
+def test_price_grid_leaves_the_skipped_hour_missing_when_clocks_go_forward() -> None:
+    row = price_grid(day("2026-03-29", [(float(n), 1) for n in range(46)])).iloc[0]
+
+    assert row[row.isna()].index.tolist() == [1, 1.5]
+    assert row[0.5] == 1
+    assert row[2] == 2
+    assert row[23.5] == 45
+
+
+def test_price_grid_averages_the_repeated_hour_when_clocks_go_back() -> None:
+    row = price_grid(day("2026-10-25", [(float(n), 1) for n in range(50)])).iloc[0]
+
+    assert row.notna().all()
+    assert row[1] == (2 + 4) / 2
+    assert row[1.5] == (3 + 5) / 2
+    assert row[2] == 6
+    assert row[23.5] == 49
+
+
+def test_price_grid_keeps_half_hours_and_days_without_trades_missing() -> None:
+    untraded = day("2026-06-01", [(NO_TRADE, 0)] * 48)
+    partly = day("2026-06-02", [(NO_TRADE, 0)] + [(7, 1)] * 47)
+    grid = price_grid(pd.concat([untraded, partly]))
+
+    assert len(grid) == 2
+    assert grid.iloc[0].isna().all()
+    assert grid.iloc[1].isna().tolist() == [True] + [False] * 47
 
 
 def test_select_days_includes_both_ends() -> None:
