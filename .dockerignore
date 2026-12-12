@@ -1,0 +1,10 @@
+# Allow-list: only what the image build needs. Anything new stays out by default.
+*
+!pyproject.toml
+!uv.lock
+!.python-version
+!src
+!data
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store

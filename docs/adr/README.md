@@ -1,0 +1,26 @@
+# Decisions
+
+| ADR | Decision |
+|---|---|
+| [0001](0001-ecb-rates-instead-of-yahoo-vod.md) | Use ECB exchange rates, not Vodafone prices from Yahoo |
+| [0002](0002-dash-instead-of-streamlit.md) | Use Dash, not Streamlit |
+| [0003](0003-real-kind-deploy-mocked-production.md) | Deploy to a real throwaway cluster in CI; mock only production |
+
+## Smaller choices
+
+Easy to reverse, so they get a line rather than an ADR.
+
+| Choice | Reason |
+|---|---|
+| Python 3.14 | Still receives bug fixes (until October 2027) and Dash supports it. 3.13 has only had security fixes since October 2026 |
+| uv | One tool for the Python version, lockfile and virtual environment, used locally, in CI and in the image |
+| Kustomize | Built into `kubectl`, and three small overlays do not need Helm's templating |
+| CSV baked into the image | The image is self-contained. The full file is about 1.9 MB, over the 1 MiB ConfigMap limit |
+| GHCR | Free for public images, and the workflow's built-in token can publish, so no registry secret is stored |
+| arm64 and amd64 images | Development is on Apple silicon; GitHub's standard runners and most cloud nodes are amd64 |
+| Local kind before CI | Keeps manifest faults separate from pipeline faults |
+
+## Deliberately left out
+
+Helm, Argo CD and Terraform. They suit a real, long-lived environment, which this project does
+not have. They belong in the README as next steps.
