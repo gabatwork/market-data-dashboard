@@ -1,0 +1,37 @@
+# AI usage and key prompts
+
+Built with Claude Code on a paid Claude subscription, using Claude Opus 5.5. Prompts are lightly edited for
+length and privacy. The last part of each entry records where the AI was wrong, or where checking
+changed the plan.
+
+## 1. Planning
+
+> I'd like to do a planning stage where we go back and forth on architectural decisions and create
+> beads for the tasks. I have OrbStack and kind locally, and think it makes sense to get the Python
+> application running locally first, then move on to CI/CD.
+
+**Result:** a proposed architecture with four open questions, and an extra stage, local kind,
+between the app and CI.
+
+## 2. Challenging assumptions and public exposure
+
+> If at any point I make an incorrect assumption, don't take it as fact; highlight it so we can
+> re-think. Let's go public so it's easy to share, but it is paramount that we don't put anything
+> compromising there. Highlight any risks to me first.
+
+**Result:** a list of public-repo risks, an approval gate before the first push, and 23 beads
+(6 epics and 17 tasks).
+
+**Corrected:**
+
+- The AI had suggested committing Vodafone prices. Checking Yahoo's terms showed they cannot be
+  redistributed, so the source became the ECB.
+
+## 3. Recording decisions and scaffolding
+
+> Document architectural decisions, such as going for the European Central Bank over Yahoo and why.
+> Create a docs/ folder and add anything another agent might find useful, so they don't have to
+> question the decisions. Start the scaffold.
+
+**Result:** the decision records, data notes, public-repo rules, `AGENTS.md` and the Python project
+skeleton.

@@ -1,0 +1,33 @@
+# Market data dashboard
+
+A Dash app that charts European Central Bank (ECB) exchange rates from a CSV, packaged for
+Kubernetes and shipped through GitHub Actions.
+
+## Commands
+
+- Set up: `uv sync`
+- Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
+
+## This repo is public
+
+Treat every committed byte as permanent and world-readable. Read
+[docs/public-repo-rules.md](docs/public-repo-rules.md) before committing, pushing, adding data,
+or writing anything derived from a conversation.
+
+## Settled decisions
+
+Build on these. If new evidence contradicts one, show it to the user and let them decide.
+
+- [docs/adr/](docs/adr/): read before changing the data source, web framework, deployment
+  approach or image publishing, or before adding a tool. Its README also lists smaller choices
+  and what was deliberately left out.
+- [docs/data.md](docs/data.md): read before touching the CSV, the loader, or any figure
+  calculated from the rates.
+
+## Working habits
+
+- Work is tracked in beads: `bd ready` for what is next, `bd show <id>` for acceptance criteria.
+  The database exists only on the maintainer's machine, so a fresh clone has none.
+- Mocked steps print `MOCK:` at the start of every log line, so nobody mistakes them for real.
+- After a significant prompt or a corrected mistake, add an entry to
+  [docs/prompts.md](docs/prompts.md).

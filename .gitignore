@@ -1,0 +1,40 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.mypy_cache/
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Secrets and credentials: this repo is public
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+*kubeconfig*
+.kube/
+credentials*.json
+
+# Local agent and issue-tracker state (may hold personal details)
+.claude/settings.local.json
+CLAUDE.local.md
+.beads/
+.beads.gate.lock
+.dolt/
+
+# OS and editors
+.DS_Store
+.idea/
+.vscode/
