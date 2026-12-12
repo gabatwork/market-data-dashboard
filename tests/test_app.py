@@ -32,6 +32,13 @@ def test_page_is_served_with_the_required_attribution(app: Dash) -> None:
     assert LICENCE_URL in layout
 
 
+def test_chart_toolbar_is_always_shown_and_cannot_upload(app: Dash) -> None:
+    layout = json.dumps(app.server.test_client().get("/_dash-layout").get_json())
+
+    assert '"displayModeBar": true' in layout
+    assert '"showSendToCloud": false' in layout
+
+
 def test_daily_view_has_one_candle_and_one_volume_bar_per_day(prices: pd.DataFrame) -> None:
     _, figure, note = render(prices, START, END, "daily")
 

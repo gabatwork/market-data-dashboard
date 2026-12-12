@@ -63,3 +63,19 @@ functions and small frozen dataclasses; the reason is in the [decision list](adr
 - The tooltip left out volume.
 - Choosing a single day broke the candlestick chart. The AI's first fix caused browser errors and its
   second made the candle invisible. Only the screenshot showed that. A test now covers the cause.
+
+## 6. Testing the chart toolbar
+
+> Test the buttons on top of the chart, some of them are not working. For example, box select should
+> cancel when you click on it again. Also, make the buttons always show, not only when hovering over
+> them.
+
+**Result:** every button tested in both views. Clicking an active tool again now cancels it and
+clears the selection, the toolbar is always visible, and zooming keeps the volume bars whole. Buttons
+that did nothing useful were removed.
+
+**Corrected:** the AI had checked the charts but not the toolbar, so it missed these.
+
+- A default "Share chart" button uploaded the chart to Plotly Cloud. Dash's documentation says it is
+  off by default, but Plotly 7 turns it on. It is now off, with a test.
+- Box and lasso select could not be cancelled, and did nothing on the half-hourly line.

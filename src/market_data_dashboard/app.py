@@ -17,6 +17,13 @@ LICENCE_URL = (
     "https://www.elexon.co.uk/bsc/data/balancing-mechanism-reporting-agent/"
     "copyright-licence-bmrs-data/"
 )
+TOOLBAR: dcc.Graph.Config = {
+    "displayModeBar": True,
+    "displaylogo": False,
+    # Plotly 7 adds a button that uploads the chart to Plotly Cloud unless this is off.
+    "showSendToCloud": False,
+    "modeBarButtonsToRemove": ["autoScale2d"],  # Does the same as "Reset axes" here.
+}
 
 
 def create_app(prices: pd.DataFrame) -> Dash:
@@ -103,7 +110,7 @@ def _layout(first: date, last: date) -> html.Main:
             html.Div(id="summary", className="tiles"),
             html.Section(
                 [
-                    dcc.Graph(id="chart", config={"displaylogo": False}),
+                    dcc.Graph(id="chart", config=TOOLBAR),
                     html.P(id="chart-note", className="note"),
                 ],
                 className="card",

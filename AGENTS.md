@@ -30,5 +30,5 @@ Build on these. If new evidence contradicts one, show it to the user and let the
 - Work is tracked in beads: `bd ready` for what is next, `bd show <id>` for acceptance criteria.
   The database exists only on the maintainer's machine, so a fresh clone has none.
 - Mocked steps print `MOCK:` at the start of every log line, so nobody mistakes them for real.
-- After a significant prompt or a corrected mistake, add an entry to
-  [docs/prompts.md](docs/prompts.md).
+- Log key prompts in [docs/prompts.md](docs/prompts.md), in the same commit as the work. A prompt is
+  key if it starts a piece of work, changes a decision, or reports a fault or unwanted behaviour.

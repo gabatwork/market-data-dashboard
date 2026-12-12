@@ -56,7 +56,10 @@ def half_hourly_figure(prices: pd.DataFrame) -> go.Figure:
         hovertemplate="%{y:,.2f} £/MWh<extra>Price</extra>",
     )
     volume = go.Bar(x=prices["start_time"], y=prices["volume"])
-    return _price_over_volume(price, volume, hover_date="%a %d %b %Y, %H:%M UTC", x_title="UTC")
+    figure = _price_over_volume(price, volume, hover_date=f"{DAY_FORMAT}, %H:%M UTC", x_title="UTC")
+    # Selecting highlights points, and a line has none.
+    figure.update_layout(modebar_remove=["select2d", "lasso2d"])
+    return figure
 
 
 def _price_over_volume(
@@ -73,7 +76,7 @@ def _price_over_volume(
     figure = go.Figure([price, volume])
     figure.update_layout(
         height=600,
-        margin={"l": 70, "r": 16, "t": 16, "b": 48},
+        margin={"l": 70, "r": 16, "t": 48, "b": 48},
         paper_bgcolor="#ffffff",
         plot_bgcolor="#ffffff",
         font={"family": 'system-ui, -apple-system, "Segoe UI", sans-serif', "color": INK},
@@ -94,7 +97,12 @@ def _price_over_volume(
             ],
         },
         yaxis={"domain": [0.3, 1], "title": {"text": "Price (£/MWh)"}},
-        yaxis2={"domain": [0, 0.24], "title": {"text": "Volume (MWh)"}, "tickformat": "~s"},
+        yaxis2={
+            "domain": [0, 0.24],
+            "title": {"text": "Volume (MWh)"},
+            "tickformat": "~s",
+            "fixedrange": True,  # Zooming would cut off the base of the bars.
+        },
     )
     figure.update_yaxes(gridcolor=GRID, zerolinecolor=BASELINE, zerolinewidth=1)
     return figure

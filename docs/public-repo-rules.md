@@ -19,6 +19,12 @@ files and the whole git history, not just the latest commit.
 | Data we may not redistribute | Record the licence terms in an ADR before committing the file |
 | Home directory paths | Use paths relative to the repo |
 
+## The running app
+
+- Keep `showSendToCloud` off on every chart. Plotly 7 turns it on by default, and it adds a button
+  that uploads the chart to Plotly Cloud.
+- Load scripts, styles and fonts from the app itself, so that visiting the page contacts no one else.
+
 ## Workflows
 
 - Start each workflow with read-only `permissions` and widen them per job.
