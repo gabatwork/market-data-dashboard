@@ -48,7 +48,7 @@ def test_daily_view_has_one_candle_and_one_volume_bar_per_day(prices: pd.DataFra
 
 
 def test_single_day_does_not_use_a_date_axis(prices: pd.DataFrame) -> None:
-    """Plotly draws a lone candle on a date axis one millisecond wide, so it is invisible."""
+    """Plotly draws a lone candle one millisecond wide, on a date axis scaled to match."""
     _, figure, _ = render(prices, START, START, "daily")
 
     assert figure.layout.xaxis.type == "category"

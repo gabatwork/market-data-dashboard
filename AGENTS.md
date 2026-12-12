@@ -8,6 +8,9 @@ for Kubernetes and shipped through GitHub Actions.
 - Set up: `uv sync`
 - Run: `uv run python -m market_data_dashboard`, then open <http://127.0.0.1:8050>
 - Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
+- Browser tests: `uv run pytest browser_tests --browser-channel chrome`. Run them after changing the
+  page, the charts or anything in `assets/`. Without Chrome installed, run
+  `uv run playwright install chromium` once and drop the option.
 
 ## This repo is public
 
