@@ -12,6 +12,9 @@ for Kubernetes and shipped through GitHub Actions.
 - Build the image: `docker build -t market-data-dashboard:dev .`
 - Run it as Kubernetes will: `docker run --rm --read-only --cap-drop ALL --security-opt
   no-new-privileges -p 127.0.0.1:8060:8050 market-data-dashboard:dev`
+- Deploy to a local cluster: `scripts/kind_deploy.sh`, then open <http://127.0.0.1:8070>. Remove it
+  with `scripts/kind_delete.sh`.
+- Use `kubectl` on that cluster: `KUBECONFIG=.kube/config kubectl -n market-data get pods`
 - Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
 - Browser tests: `uv run pytest browser_tests --browser-channel chrome`. Run them after changing the
   page, the charts or anything in `assets/`. Without Chrome installed, run
@@ -40,6 +43,9 @@ Build on these. If new evidence contradicts one, show it to the user and let the
   looks healthy. Check the body of `/healthz` and `/readyz`, not just the status.
 - The server starts listening only after the prices load. Until then `/readyz` refuses connections
   rather than returning an error.
+- The kind overlays allow outgoing connections only because kind's network plugin would otherwise
+  block replies to visitors. Production keeps the strict rule, which kind therefore cannot test.
+- After a rollout, old pods answer for a few more seconds. Wait until they are gone before testing.
 - `.dockerignore` is an allow-list. A new file the image needs must be added there.
 
 ## Working habits

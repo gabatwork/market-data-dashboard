@@ -21,6 +21,9 @@ Easy to reverse, so they get a line rather than an ADR.
 | GHCR | Free for public images, and the workflow's built-in token can publish, so no registry secret is stored |
 | arm64 and amd64 images | Development is on Apple silicon; GitHub's standard runners and most cloud nodes are amd64 |
 | Functions, with frozen dataclasses for results | The app loads data, calculates and draws. Nothing changes after startup, so classes holding state would add structure without a use. Add a class when something needs state that changes or several interchangeable versions |
+| NodePort to reach kind | Traffic goes through the Service, as in production. `kubectl port-forward` would skip it, and a broken Service would pass the smoke test |
+| No CPU limit | It would slow the app down even when the node has CPU to spare. Memory is limited |
+| No ConfigMap | The app has no settings that differ between environments |
 | Local kind before CI | Keeps manifest faults separate from pipeline faults |
 
 ## Deliberately left out

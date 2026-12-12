@@ -146,3 +146,18 @@ same 17 browser tests pass against the container. Under load (600 full-year requ
 it peaked at 338 MB, which sets the Kubernetes memory limit.
 
 **Corrected:** the AI's earlier estimate of 190 MB, measured outside a container, was too low.
+
+## 12. Kubernetes manifests and local cluster
+
+> Yes, write the manifests and deploy to local kind.
+
+**Result:** Kustomize manifests for local, CI and production, and one command that goes from no
+cluster to a tested deployment. Updating under constant traffic and killing a pod lost no requests. A
+deliberately broken release failed with its cause in the log, while the old version kept serving.
+
+**Corrected:**
+
+- The first deployment was healthy but unreachable. The smoke test found it, and testing one change
+  at a time traced it to how kind's network plugin handles the rule against outgoing connections.
+- The first smoke test to pass was answered by the old pod, so it could have approved a broken
+  release. The script now waits until old pods are gone.
