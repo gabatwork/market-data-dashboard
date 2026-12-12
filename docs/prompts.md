@@ -128,3 +128,14 @@ London time of day. The prompts were on `main`, but only locally, because nothin
 - The AI kept the wrong "reset camera" button, which jumped to a generic viewpoint. A browser test
   caught it.
 - The surface tooltip left out the time of day, which only a screenshot showed.
+
+## 10. Health endpoints and production server
+
+> Yes, build the health endpoints and production server.
+
+**Result:** `/healthz`, `/readyz` and a gunicorn setup that loads the prices once and refuses to start
+on bad data. The tests start the real server, including one that shows debug mode stays off.
+
+**Corrected:** checks on the running server found two surprises. This gunicorn version opens an admin
+socket in the home directory by default, now turned off. Dash also returns status 200 for unknown
+paths, so later health checks must look at the response body.

@@ -7,6 +7,8 @@ for Kubernetes and shipped through GitHub Actions.
 
 - Set up: `uv sync`
 - Run: `uv run python -m market_data_dashboard`, then open <http://127.0.0.1:8050>
+- Run as production does: `uv run gunicorn --config python:market_data_dashboard.gunicorn_config
+  market_data_dashboard.wsgi:server`
 - Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
 - Browser tests: `uv run pytest browser_tests --browser-channel chrome`. Run them after changing the
   page, the charts or anything in `assets/`. Without Chrome installed, run
@@ -27,6 +29,13 @@ Build on these. If new evidence contradicts one, show it to the user and let the
   and what was deliberately left out.
 - [docs/data.md](docs/data.md): read before touching the CSV, the loader, or any figure
   calculated from the prices.
+
+## Gotchas
+
+- Dash answers **every** unknown path with the normal page and status 200, so a mistyped health path
+  looks healthy. Check the body of `/healthz` and `/readyz`, not just the status.
+- The server starts listening only after the prices load. Until then `/readyz` refuses connections
+  rather than returning an error.
 
 ## Working habits
 

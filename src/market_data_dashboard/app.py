@@ -6,6 +6,7 @@ from typing import Literal
 import pandas as pd
 import plotly.graph_objects as go
 from dash import Dash, Input, Output, dcc, html
+from flask import Flask
 
 from market_data_dashboard.analysis import (
     PricePoint,
@@ -44,6 +45,7 @@ def create_app(prices: pd.DataFrame) -> Dash:
     first: date = prices["settlement_date"].min().date()
     last: date = prices["settlement_date"].max().date()
     app.layout = _layout(first, last)
+    _add_health_endpoints(app.server, prices)
 
     @app.callback(
         Output("summary", "children"),
@@ -60,6 +62,24 @@ def create_app(prices: pd.DataFrame) -> Dash:
         return render(prices, date.fromisoformat(start[:10]), date.fromisoformat(end[:10]), view)
 
     return app
+
+
+def _add_health_endpoints(server: Flask, prices: pd.DataFrame) -> None:
+    """Add the endpoints Kubernetes polls. Neither does any work, so polling stays cheap."""
+
+    @server.get("/healthz")
+    def healthz() -> dict[str, str]:
+        """The process is alive. If this stops answering, restart it."""
+        return {"status": "ok"}
+
+    @server.get("/readyz")
+    def readyz() -> dict[str, str | int]:
+        """The prices are loaded, so this copy can receive visitors.
+
+        The server only starts listening once they are, so there is no "not ready" answer: until
+        then the connection is refused, which Kubernetes also treats as not ready.
+        """
+        return {"status": "ready", "rows": len(prices)}
 
 
 def render(
