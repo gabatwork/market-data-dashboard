@@ -118,3 +118,17 @@ footer {
 footer a {
   color: inherit;
 }
+
+#chart .modebar-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* The price axis can be dragged to stretch or shrink the prices. Plotly's grab area misses the
+   labels, so widen it to the chart's left margin, which is set in charts.py. */
+#chart .xy > :is(.nsdrag, .ndrag, .sdrag) {
+  x: 0;
+  width: 70px;
+  cursor: ns-resize;
+  touch-action: none;
+}

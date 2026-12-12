@@ -79,3 +79,27 @@ that did nothing useful were removed.
 - A default "Share chart" button uploaded the chart to Plotly Cloud. Dash's documentation says it is
   off by default, but Plotly 7 turns it on. It is now off, with a test.
 - Box and lasso select could not be cancelled, and did nothing on the half-hourly line.
+
+## 7. Questioning the toolbar features
+
+> What is the point of the lasso select? Evaluate, and if you decide there is no point, remove it. The
+> zoom out feature seems useless when the whole graph already fits the display; it should only be
+> active after zooming in.
+
+**Result:** lasso removed, because candles run in date order and box select covers every useful
+selection. Zoom out is disabled at the full view, and no longer overshoots into empty space.
+
+**Corrected:** retesting showed that the AI's fix in entry 6 was faulty. After a box selection was
+cancelled, the next drag was ignored or brought the selection back, because Dash redraws from its own
+copy of the chart and had not been told about the change.
+
+## 8. Stretching the price axis
+
+> I'm not seeing prompts.md being updated. Add a feature to shrink and expand the candlesticks,
+> similar to trading apps, where the Y axis shows a smaller or bigger range by clicking and dragging.
+
+**Result:** dragging the price axis up stretches the prices and dragging it down shrinks them.
+Double-clicking resets it. Prompts are now logged when they arrive, not when the work is committed.
+
+**Corrected:** the first version only responded in a 20-pixel strip beside the chart and ignored drags
+on the price labels. A browser test caught it.
