@@ -4,6 +4,7 @@
 #   scripts/kind_deploy.sh       build the image and deploy the local overlay
 #   scripts/kind_deploy.sh ci    deploy the ci overlay, using an image that is already built
 set -euo pipefail
+# shellcheck source=scripts/kind_env.sh
 source "$(dirname "$0")/kind_env.sh"
 
 overlay=${1:-local}
@@ -14,7 +15,7 @@ case $overlay in
   *) echo "Unknown overlay: $overlay. Use local or ci." >&2; exit 2 ;;
 esac
 
-if kind get clusters 2>/dev/null | grep -qx "$CLUSTER"; then
+if [[ $'\n'"$(kind get clusters 2>/dev/null)"$'\n' == *$'\n'"$CLUSTER"$'\n'* ]]; then
   kind export kubeconfig --name "$CLUSTER"
 else
   kind create cluster --config deploy/kind.yaml --wait 120s
