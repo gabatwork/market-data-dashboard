@@ -54,8 +54,11 @@ Build on these. If new evidence contradicts one, show it to the user and let the
 
 ## Working habits
 
-- Work is tracked in beads: `bd ready` for what is next, `bd show <id>` for acceptance criteria.
-  The database exists only on the maintainer's machine, so a fresh clone has none.
+- Work is tracked in [beads](https://github.com/steveyegge/beads): `bd ready` for what is next,
+  `bd show <id>` for acceptance criteria. In a fresh clone, load the tasks first:
+  `bd init --prefix mdd --from-jsonl --stealth --skip-agents --skip-hooks`
+- After changing a task, run `scripts/export_tasks.sh` and commit `.beads/issues.jsonl` with the work.
+  Task text is public, so write it accordingly.
 - Mocked steps print `MOCK:` at the start of every log line, so nobody mistakes them for real.
 - Log key prompts in [docs/prompts.md](docs/prompts.md) as soon as they arrive, before starting the
   work, then fill in the result and corrections before committing. A prompt is key if it starts a
