@@ -26,3 +26,7 @@ updates:
       interval: weekly
     cooldown:
       default-days: 7
+    ignore:
+      # Moving to a new Python version is our decision, and changes more than the Dockerfile.
+      - dependency-name: python
+        update-types: [version-update:semver-major, version-update:semver-minor]
