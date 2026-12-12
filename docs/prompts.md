@@ -193,3 +193,13 @@ export is published. A fresh clone can load it and continue.
 
 **Corrected:** the AI had planned to leave the task list until the end, and had named every task ID
 after a private folder. The IDs and two descriptions were changed before publishing.
+
+## 16. Deployment pipeline
+
+> Yes, build the deployment pipeline and open the pull request.
+
+**Result:** every run deploys the image it just built to a real, throwaway cluster, then updates it.
+After publishing, a mocked production deploy waits for approval and prints the exact manifests.
+
+**Corrected:** the AI's first pipeline let only one run on `main` proceed at a time, so one run waiting
+for approval would have held up every later one.

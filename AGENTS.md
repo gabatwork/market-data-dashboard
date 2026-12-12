@@ -49,8 +49,10 @@ Build on these. If new evidence contradicts one, show it to the user and let the
 - After a rollout, old pods answer for a few more seconds. Wait until they are gone before testing.
 - `.dockerignore` is an allow-list. A new file the image needs must be added there.
 
-- Tool versions in `scripts/check_config.sh`, `scripts/scan_image.sh` and the gitleaks image in
-  `ci.yml` are updated by hand, because Dependabot does not read them.
+- The `production` environment is set up on GitHub, not in this repo: one required reviewer, and only
+  `main` may deploy. A run on `main` stays "waiting" until someone approves or rejects it.
+- Tool versions in `scripts/check_config.sh`, `scripts/scan_image.sh` and the gitleaks and kind
+  versions in `ci.yml` are updated by hand, because Dependabot does not read them.
 
 ## Working habits
 
