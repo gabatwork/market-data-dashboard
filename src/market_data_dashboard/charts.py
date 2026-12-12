@@ -58,7 +58,7 @@ def half_hourly_figure(prices: pd.DataFrame) -> go.Figure:
     volume = go.Bar(x=prices["start_time"], y=prices["volume"])
     figure = _price_over_volume(price, volume, hover_date=f"{DAY_FORMAT}, %H:%M UTC", x_title="UTC")
     # Selecting highlights points, and a line has none.
-    figure.update_layout(modebar_remove=["select2d", "lasso2d"])
+    figure.update_layout(modebar_remove=["select2d"])
     return figure
 
 

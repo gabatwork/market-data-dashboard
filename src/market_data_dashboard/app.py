@@ -22,7 +22,10 @@ TOOLBAR: dcc.Graph.Config = {
     "displaylogo": False,
     # Plotly 7 adds a button that uploads the chart to Plotly Cloud unless this is off.
     "showSendToCloud": False,
-    "modeBarButtonsToRemove": ["autoScale2d"],  # Does the same as "Reset axes" here.
+    "modeBarButtonsToRemove": [
+        "autoScale2d",  # Does the same as "Reset axes" here.
+        "lasso2d",  # Candles run in date order, so box select covers every useful selection.
+    ],
 }
 
 
@@ -112,6 +115,11 @@ def _layout(first: date, last: date) -> html.Main:
                 [
                     dcc.Graph(id="chart", config=TOOLBAR),
                     html.P(id="chart-note", className="note"),
+                    html.P(
+                        "Drag the price axis up to stretch prices or down to shrink them. "
+                        "Double-click it to reset.",
+                        className="note",
+                    ),
                 ],
                 className="card",
             ),
