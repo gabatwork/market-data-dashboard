@@ -5,7 +5,16 @@ Deleting something after a push does not undo it: clones, forks and caches may k
 ## Before the first push
 
 The user approves the first public push after seeing the full file list and any risks. Scan the
-files and the whole git history, not just the latest commit.
+files and the whole git history, not just the latest commit: `gitleaks git .`
+
+## Before every commit
+
+Turn on the check for secrets and personal email addresses once per clone. It needs
+[gitleaks](https://github.com/gitleaks/gitleaks).
+
+```
+git config core.hooksPath .githooks
+```
 
 ## What stays out
 
