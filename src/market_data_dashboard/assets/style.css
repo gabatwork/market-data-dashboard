@@ -1,0 +1,120 @@
+/* Match Dash's controls to the chart blue. "html:root" outranks Dash's own ":root". */
+html:root {
+  --Dash-Fill-Interactive-Strong: #257de0;
+}
+
+body {
+  margin: 0;
+  background: #f9f9f9;
+  color: #191919;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+h1 {
+  margin: 0 0 4px;
+  font-size: 28px;
+}
+
+.intro,
+.note,
+.tile-label,
+.tile-detail,
+footer {
+  color: #666666;
+}
+
+.intro {
+  margin: 0 0 24px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 40px;
+  margin-bottom: 16px;
+}
+
+.filters label {
+  font-size: 14px;
+}
+
+.filters > div > label {
+  display: block;
+  margin-bottom: 6px;
+  color: #666666;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.tile,
+.card {
+  background: #ffffff;
+  border: 1px solid rgba(11, 11, 11, 0.1);
+  border-radius: 8px;
+}
+
+.tile {
+  padding: 14px 16px;
+}
+
+.tile-label,
+.tile-detail,
+.note,
+footer {
+  font-size: 13px;
+}
+
+.tile-value {
+  margin: 4px 0;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.card {
+  padding: 12px;
+}
+
+.note {
+  margin: 4px 8px 8px;
+  line-height: 1.5;
+}
+
+.key {
+  margin-right: 16px;
+}
+
+.key::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin-right: 6px;
+  border-radius: 2px;
+}
+
+.key.up::before {
+  background: #257de0;
+}
+
+.key.down::before {
+  background: #ec4647;
+}
+
+footer {
+  margin-top: 16px;
+}
+
+footer a {
+  color: inherit;
+}

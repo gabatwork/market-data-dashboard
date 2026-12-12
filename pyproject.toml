@@ -38,3 +38,7 @@ files = ["src", "tests", "scripts"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = ["--strict-markers", "--strict-config"]
+
+[[tool.mypy.overrides]]
+module = "plotly.*" # ships no type information
+ignore_missing_imports = true
