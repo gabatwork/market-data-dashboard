@@ -9,10 +9,14 @@ for Kubernetes and shipped through GitHub Actions.
 - Run: `uv run python -m market_data_dashboard`, then open <http://127.0.0.1:8050>
 - Run as production does: `uv run gunicorn --config python:market_data_dashboard.gunicorn_config
   market_data_dashboard.wsgi:server`
+- Build the image: `docker build -t market-data-dashboard:dev .`
+- Run it as Kubernetes will: `docker run --rm --read-only --cap-drop ALL --security-opt
+  no-new-privileges -p 127.0.0.1:8060:8050 market-data-dashboard:dev`
 - Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
 - Browser tests: `uv run pytest browser_tests --browser-channel chrome`. Run them after changing the
   page, the charts or anything in `assets/`. Without Chrome installed, run
-  `uv run playwright install chromium` once and drop the option.
+  `uv run playwright install chromium` once and drop the option. Add
+  `--base-url http://127.0.0.1:8060` to test a running container instead.
 
 ## This repo is public
 
@@ -36,6 +40,7 @@ Build on these. If new evidence contradicts one, show it to the user and let the
   looks healthy. Check the body of `/healthz` and `/readyz`, not just the status.
 - The server starts listening only after the prices load. Until then `/readyz` refuses connections
   rather than returning an error.
+- `.dockerignore` is an allow-list. A new file the image needs must be added there.
 
 ## Working habits
 

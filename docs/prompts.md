@@ -136,3 +136,13 @@ on bad data. The tests start the real server, including one that shows debug mod
 **Corrected:** checks on the running server found two surprises. This gunicorn version opens an admin
 socket in the home directory by default, now turned off. Dash also returns status 200 for unknown
 paths, so later health checks must look at the response body.
+
+## 11. Container image
+
+> Yes, write the Dockerfile and test it in OrbStack.
+
+**Result:** a two-stage image with pinned bases, run as a non-root user on a read-only filesystem. The
+same 17 browser tests pass against the container. Under load (600 full-year requests, 20 at a time)
+it peaked at 338 MB, which sets the Kubernetes memory limit.
+
+**Corrected:** the AI's earlier estimate of 190 MB, measured outside a container, was too low.

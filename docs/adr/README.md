@@ -17,6 +17,7 @@ Easy to reverse, so they get a line rather than an ADR.
 | uv | One tool for the Python version, lockfile and virtual environment, used locally, in CI and in the image |
 | Kustomize | Built into `kubectl`, and three small overlays do not need Helm's templating |
 | CSV baked into the image | The image is self-contained, and the file (about 0.85 MB for one year) is close to the 1 MiB ConfigMap limit |
+| Official Python slim image | Matches our Python version exactly. A smaller base would save little, because the libraries alone take about 290 MB |
 | GHCR | Free for public images, and the workflow's built-in token can publish, so no registry secret is stored |
 | arm64 and amd64 images | Development is on Apple silicon; GitHub's standard runners and most cloud nodes are amd64 |
 | Functions, with frozen dataclasses for results | The app loads data, calculates and draws. Nothing changes after startup, so classes holding state would add structure without a use. Add a class when something needs state that changes or several interchangeable versions |

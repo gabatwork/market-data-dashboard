@@ -14,7 +14,11 @@ from tests.test_prices import COMMITTED
 
 
 @pytest.fixture(scope="session")
-def app_url() -> Iterator[str]:
+def app_url(base_url: str | None) -> Iterator[str]:
+    """Use the app at ``--base-url`` if given, such as a container. Otherwise start one."""
+    if base_url:
+        yield base_url.rstrip("/") + "/"
+        return
     server = make_server("127.0.0.1", 0, create_app(load_prices(COMMITTED)).server, threaded=True)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     yield f"http://127.0.0.1:{server.server_port}/"
