@@ -31,4 +31,4 @@ Easy to reverse, so they get a line rather than an ADR.
 ## Deliberately left out
 
 Helm, Argo CD and Terraform. They suit a real, long-lived environment, which this project does
-not have. They belong in the README as next steps.
+not have. The README lists them as next steps.

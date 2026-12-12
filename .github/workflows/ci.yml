@@ -198,8 +198,10 @@ jobs:
           context: .
           platforms: linux/amd64,linux/arm64
           push: true
-          # Tagged only by commit, so a tag never changes meaning.
-          tags: ghcr.io/${{ github.repository }}:${{ github.sha }}
+          # "latest" is for people trying the app. Deployments use the digest, which cannot change.
+          tags: |
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+            ghcr.io/${{ github.repository }}:latest
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
           provenance: mode=max
           sbom: true
