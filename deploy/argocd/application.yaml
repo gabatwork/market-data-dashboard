@@ -1,0 +1,22 @@
+# How Argo CD would run production. Nothing applies this, because there is no production cluster.
+#
+# Argo CD runs inside the cluster and copies what Git says into it, so the pipeline needs no access to
+# the cluster. The "production" branch is main plus one change: the digest of the approved image.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: market-data-dashboard
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/gabatwork/market-data-dashboard.git
+    targetRevision: production
+    path: deploy/overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: market-data
+  syncPolicy:
+    automated:
+      prune: true # Delete what is no longer in Git.
+      selfHeal: true # Undo changes made by hand.

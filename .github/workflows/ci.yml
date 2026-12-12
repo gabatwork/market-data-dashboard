@@ -213,7 +213,7 @@ jobs:
         run: echo "Published \`$IMAGE\`" >> "$GITHUB_STEP_SUMMARY"
 
   production:
-    name: Deploy to production (mock)
+    name: Release to production with Argo CD (mock)
     needs: publish
     runs-on: ubuntu-24.04
     timeout-minutes: 5

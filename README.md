@@ -46,7 +46,7 @@ flowchart LR
     end
     checks -->|main only| G[Publish to GHCR<br>amd64 and arm64]
     G --> A{Manual<br>approval}
-    A --> P[Production deploy<br>MOCK]
+    A --> P[Release through<br>Argo CD<br>MOCK]
 ```
 
 The app is a [Dash](https://dash.plotly.com) page served by gunicorn. It loads and checks the CSV
@@ -57,7 +57,7 @@ non-root user on a read-only filesystem.
 |---|---|
 | `src/` | The app |
 | `tests/`, `browser_tests/` | Unit tests, and tests that drive the real page in a browser |
-| `deploy/` | Kustomize manifests: a shared base, with local, CI and production versions |
+| `deploy/` | Kustomize manifests: a shared base, with local, CI and production versions, and the Argo CD application |
 | `scripts/` | Deployment, smoke test, scans and data download, shared by CI and local use |
 | `.github/` | Workflows and Dependabot |
 | `docs/` | Decisions, data notes and the AI prompt log |
@@ -68,11 +68,12 @@ non-root user on a read-only filesystem.
 |---|---|
 | Linting, type checks, unit and browser tests | SonarQube |
 | CodeQL, Trivy, gitleaks and Dependabot | Slack notification |
-| Checks on the Dockerfile, scripts, workflows and manifests | Production deploy |
+| Checks on the Dockerfile, scripts, workflows and manifests | Production release through Argo CD |
 | Publishing the image, and deploying it to a throwaway cluster | |
 
-Every log line from a mock starts with `MOCK:`. The approval before production is real. The deploy
-behind it checks that the new image exists, then prints the manifests it would apply.
+Every log line from a mock starts with `MOCK:`. The approval before production is real. The release
+behind it checks that the new image exists, then prints the change it would commit and the manifests
+[Argo CD](https://argo-cd.readthedocs.io) would apply.
 
 ## Decisions
 
@@ -82,6 +83,8 @@ behind it checks that the new image exists, then prints the manifests it would a
   once at startup and runs easily as several copies
 - [A real cluster in CI, with only production mocked](docs/adr/0003-real-kind-deploy-mocked-production.md),
   because it costs nothing and tests the manifests properly
+- [Argo CD for production](docs/adr/0005-argo-cd-for-production.md), because the pipeline then needs
+  no access to the cluster
 
 The [full list](docs/adr/README.md) includes smaller choices and what was left out.
 
@@ -95,7 +98,8 @@ The [full list](docs/adr/README.md) includes smaller choices and what was left o
 
 ## Next steps
 
-- **A real cluster:** create it with Terraform, and let Argo CD apply the manifests from this repo.
+- **A real cluster:** create it with Terraform, install Argo CD, and turn the mocked release into a
+  real one.
 - **Helm:** worth adding if other teams need to install the app with their own settings.
 - **Metrics and alerts:** request times and errors, so that a bad release is noticed.
 - **Automatic data updates:** a scheduled job that runs `scripts/fetch_prices.py` and opens a pull

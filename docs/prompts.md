@@ -210,3 +210,10 @@ for approval would have held up every later one.
 
 **Result:** the README, with every quick start route run from a fresh clone, and the licence, which
 covers the code but not the price data.
+
+## 18. Argo CD for the production release
+
+> In the production release, instead of `kubectl apply`, can we mock it being deployed with Argo CD?
+
+**Result:** the mocked release now commits the approved image's digest to Git for Argo CD to pick up,
+so the pipeline would need no cluster access. The Argo CD configuration is checked against its schema.
