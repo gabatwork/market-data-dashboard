@@ -16,6 +16,7 @@ for Kubernetes and shipped through GitHub Actions.
   with `scripts/kind_delete.sh`.
 - Use `kubectl` on that cluster: `KUBECONFIG=.kube/config kubectl -n market-data get pods`
 - Check: `uv run ruff check . && uv run ruff format --check . && uv run mypy && uv run pytest`
+- Check the Dockerfile, scripts, workflows and manifests: `scripts/check_config.sh`
 - Browser tests: `uv run pytest browser_tests --browser-channel chrome`. Run them after changing the
   page, the charts or anything in `assets/`. Without Chrome installed, run
   `uv run playwright install chromium` once and drop the option. Add
@@ -47,6 +48,9 @@ Build on these. If new evidence contradicts one, show it to the user and let the
   block replies to visitors. Production keeps the strict rule, which kind therefore cannot test.
 - After a rollout, old pods answer for a few more seconds. Wait until they are gone before testing.
 - `.dockerignore` is an allow-list. A new file the image needs must be added there.
+
+- Tool versions in `scripts/check_config.sh`, `scripts/scan_image.sh` and the gitleaks image in
+  `ci.yml` are updated by hand, because Dependabot does not read them.
 
 ## Working habits
 
