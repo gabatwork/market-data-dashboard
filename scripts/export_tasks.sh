@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Write the task list to .beads/issues.jsonl, the only part of beads that is published.
+# Write the task list to .beads/issues.jsonl, the only beads data that is published.
 # The database beside it stays private: it keeps old versions of text that was edited later.
 set -euo pipefail
 cd "$(dirname "$0")/.."

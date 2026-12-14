@@ -108,9 +108,9 @@ The [full list](docs/adr/README.md) includes smaller choices and what was left o
 ## How AI was used
 
 Built with Claude Code on a paid Claude subscription. The [prompt log](docs/prompts.md) has the key
-prompts, what each produced, and where the AI was wrong. The task list is in
-[beads](https://github.com/steveyegge/beads), and [AGENTS.md](AGENTS.md) explains how to load it and
-carry on.
+prompts, what each produced, and where the AI was wrong. The work was planned
+and tracked as tasks in beads: [how that worked](.beads/README.md). [AGENTS.md](AGENTS.md) has what
+another agent needs to carry on.
 
 ## Licence
 
