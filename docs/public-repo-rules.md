@@ -23,7 +23,7 @@ git config core.hooksPath .githooks
 | Personal email in commits | Use the GitHub no-reply address in this repo's local git config. Check with `git log --format='%ae %ce'` |
 | Secrets, keys, kubeconfigs | Keep them outside the repo. `.gitignore` is a safety net, not a control |
 | Raw AI transcripts | Write a summary by hand. Transcripts contain emails, local paths and account details |
-| The beads database | Publish only `.beads/issues.jsonl`, written by `scripts/export_tasks.sh`. The database keeps old versions of edited text, and may hold sync credentials and private agent notes |
+| The beads database | Publish only `.beads/README.md` and `.beads/issues.jsonl`, which `scripts/export_tasks.sh` writes. The database keeps old versions of edited text, and may hold sync credentials and private agent notes |
 | Who requested this project | Describe the work in our own words, without naming the requester or quoting their brief |
 | Data we may not redistribute | Record the licence terms in an ADR before committing the file |
 | Home directory paths | Use paths relative to the repo |

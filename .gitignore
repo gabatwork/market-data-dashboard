@@ -30,9 +30,10 @@ credentials*.json
 # Local agent and issue-tracker state (may hold personal details)
 .claude/settings.local.json
 CLAUDE.local.md
-# Only the text export of beads is published: see scripts/export_tasks.sh
+# Only the text export of beads, and its README, are published: see scripts/export_tasks.sh
 .beads/*
 !.beads/issues.jsonl
+!.beads/README.md
 .beads.gate.lock
 .dolt/
 
